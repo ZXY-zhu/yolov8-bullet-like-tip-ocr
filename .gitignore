@@ -30,6 +30,13 @@ Thumbs.db
 # === 5. 运行结果与日志 ===
 *.csv
 *.log
+labels_pred/
+recognize_pred_yolo/
+labels_gt/
+labels_raw/
+labels_for_recognize/
+images/
+data/
 
 # === 6. 图像资源与调试输出 ===
 assets/debug_chars/
