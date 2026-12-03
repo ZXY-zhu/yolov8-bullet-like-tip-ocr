@@ -48,7 +48,7 @@
 
 ## 二、数据集说明
 
-- 来源：实习单位内部采集（受保密协议限制，不公开原始数据）
+- 来源：工业场景采集数据（原始数据不公开）
 - 规模：旧数据 1813 张（6231 个刻印实例）+ 新数据 536 张，混合训练集共 2349 张
 - 标注：YOLO 格式，单类别（刻印区域）
 - 划分：旧数据阶段 1631 训练 / 182 验证；混合微调时合并新数据后按 8:2 重划，验证集 469 张（1598 个实例）
@@ -97,8 +97,8 @@ pip install -r requirements.txt
 - scikit-learn
 - Matplotlib
 
-> 注 1：`requirements.txt` 中已列 ultralytics / opencv-python / matplotlib / paddlepaddle / paddleocr；PyTorch、torchvision、NumPy、scikit-learn 需按环境自行安装（PyTorch 安装命令见 `requirements.txt` 顶部注释）。
-> 注 2：`paddlepaddle==3.3.1`、`paddleocr==3.7.0` 仅历史 PaddleOCR 方案需要，当前最终方案（ResNet-18）不依赖；因历史脚本保留在仓库中，故仍列于 `requirements.txt`。
+> 注 1：`requirements.txt` 已列 ultralytics / opencv-python / matplotlib；PyTorch、torchvision、NumPy、scikit-learn 需按环境自行安装（PyTorch 安装命令见 `requirements.txt` 顶部注释）。
+> 注 2：`paddlepaddle==3.3.1`、`paddleocr==3.7.0` 仅历史 PaddleOCR 方案需要，当前最终方案（ResNet-18）不依赖；历史脚本仍保留在仓库中，如需复现可取消 `requirements.txt` 中对应注释后安装。
 
 ## 四、快速开始
 
@@ -252,7 +252,7 @@ YOLOv8 混合微调 + ResNet-18 v2，全自动端到端推理 2212 张：
 ├── docs/                      # 项目文档
 │   └── experiment_log.md      # 完整实验记录（从 YOLO 到 CNN 到 ResNet 的演进）
 ├── learn/                     # 代码学习脚本（不提交）
-├── weekly_reports/            # 个人实习周报（不提交）
+├── weekly_reports/            # 个人过程记录（不提交）
 ├── notes.md                   # 个人学习笔记（不提交）
 ├── requirements.txt           # 项目依赖清单
 ├── data.yaml.example          # 数据配置模板（参考用）
