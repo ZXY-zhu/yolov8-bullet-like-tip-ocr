@@ -198,7 +198,13 @@ yolo predict model=runs/detect/bullet_tip_v1/weights/best.pt source=dataset/imag
 
 训练曲线：
 
-![YOLOv8 混合微调训练曲线](assets/results_v2.png)
+旧数据基线（50 Epochs，mAP50 0.994 / mAP50-95 0.889）：
+
+![YOLOv8 旧数据基线训练曲线](https://raw.githubusercontent.com/ZXY-zhu/yolov8-bullet-like-tip-ocr/main/assets/results_v1.png)
+
+混合微调（16 Epochs early stopping，mAP50 0.994 / mAP50-95 0.921）：
+
+![YOLOv8 混合微调训练曲线](https://raw.githubusercontent.com/ZXY-zhu/yolov8-bullet-like-tip-ocr/main/assets/results_v2.png)
 
 ### 5.2 ResNet-18 识别模型（最终方案）
 
@@ -235,13 +241,13 @@ YOLOv8 混合微调 + ResNet-18 v2，全自动端到端推理 2212 张：
 | 4 | ResNet-18 v1 | Val Acc 98.63% ⚠️ | 输入 pipeline 有缺陷 |
 | 5 | **ResNet-18 v2** ✅ | **Val Acc 99.19%** | **最终方案** |
 
-> 完整 A/B 测试（v2 / Plan A / Plan C）、旧模型训练曲线、混淆矩阵、PaddleOCR 虚高值修正过程等细节，见 `docs/experiment_log.md`。
+> 完整 A/B 测试（v2 / Plan A / Plan C）、混淆矩阵、PaddleOCR 虚高值修正过程等细节，见 `docs/experiment_log.md`。
 
 ## 六、项目结构
 ```text
 ├── assets/                    # 静态资源（README 用图）
 │   ├── pipeline.png           # 系统流程图（YOLOv8 + ResNet-18 端到端）
-│   ├── results_v1.png         # 旧数据训练曲线（50 Epochs，归档）
+│   ├── results_v1.png         # 旧数据训练曲线（50 Epochs，基线）
 │   └── results_v2.png         # 混合微调训练曲线（16 Epochs, early stopping）
 ├── docs/                      # 项目文档
 │   └── experiment_log.md      # 完整实验记录（从 YOLO 到 CNN 到 ResNet 的演进）
